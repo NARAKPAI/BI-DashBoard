@@ -1,0 +1,9 @@
+streamlit
+pandas
+numpy
+plotly
+pydeck
+scipy
+shapely
+gdown
+pyarrow
