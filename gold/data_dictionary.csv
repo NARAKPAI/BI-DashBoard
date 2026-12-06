@@ -1,0 +1,61 @@
+column,group,used_for_clustering,description
+cam,A id/location,False,camera id
+name_th,A id/location,False,camera name
+name_en,A id/location,False,camera name (en)
+lat,A id/location,False,latitude
+lon,A id/location,False,longitude
+veh_density,B traffic (YOLO),True,"mean vehicles per image, dry 06-18"
+occupancy,B traffic (YOLO),True,share of frame covered by vehicle boxes
+weekend_ratio,B traffic (YOLO),True,"weekend / weekday vehicles, same hours 07-18"
+am_peak_ratio,B traffic (YOLO),True,weekday 07-09 / weekday daily mean
+midday_ratio,B traffic (YOLO),True,weekday 11-14 / weekday daily mean
+pm_peak_ratio,B traffic (YOLO),True,weekday 16-19 / weekday daily mean
+evening_ratio,B traffic (YOLO),True,weekday 19-21 / weekday daily mean
+peak_hour,B traffic (YOLO),False,busiest weekday hour
+hourly_cv,B traffic (YOLO),True,std / mean of weekday hourly profile
+wk_hours,B traffic (YOLO),False,weekday hours with >= 3 dry images
+share_car,B traffic (YOLO),False,car share
+share_moto,B traffic (YOLO),True,motorcycle share
+share_bus,B traffic (YOLO),False,bus share
+share_truck,B traffic (YOLO),False,truck share
+share_heavy,B traffic (YOLO),True,bus + truck share
+poi_office,C context (scraped),False,osm office within 500 m
+poi_mall,C context (scraped),False,osm mall within 500 m
+poi_hospital,C context (scraped),False,osm hospital within 500 m
+poi_hotel,C context (scraped),False,osm hotel within 500 m
+bus_stops,C context (scraped),False,osm bus stops within 500 m
+poi_education,C context (scraped),False,osm school + university within 500 m
+poi_daily_shopping,C context (scraped),False,osm supermarket + market within 500 m
+poi_food_nightlife,C context (scraped),False,osm food + nightlife within 500 m
+dist_rail_m,C context (scraped),False,distance to nearest BTS/MRT/ARL station (BMA GIS)
+nearest_rail,C context (scraped),False,nearest rail station
+rail_stations_500m,C context (scraped),False,rail stations within 500 m
+road_class,C context (scraped),False,osm class of the road at the camera
+road_name,C context (scraped),False,road name
+lanes,C context (scraped),False,osm lanes
+lu_residential,C context (scraped),False,share of 500 m circle: residential (BMA land use)
+lu_commercial,C context (scraped),False,share of 500 m circle: commercial (BMA land use)
+lu_mixed_use,C context (scraped),False,share of 500 m circle: mixed_use (BMA land use)
+lu_industrial,C context (scraped),False,share of 500 m circle: industrial (BMA land use)
+lu_education,C context (scraped),False,share of 500 m circle: education (BMA land use)
+lu_public_facility,C context (scraped),False,share of 500 m circle: public_facility (BMA land use)
+lu_religious,C context (scraped),False,share of 500 m circle: religious (BMA land use)
+lu_green_recreation,C context (scraped),False,share of 500 m circle: green_recreation (BMA land use)
+lu_water_other,C context (scraped),False,share of 500 m circle: water_other (BMA land use)
+lu_agriculture,C context (scraped),False,share of 500 m circle: agriculture (BMA land use)
+lu_mapped,C context (scraped),False,share of the 500 m circle covered by land-use polygons
+landuse_main,C context (scraped),False,largest land-use category within 500 m
+zone_code,C context (scraped),False,city plan zone code
+zone_colour,C context (scraped),False,city plan colour
+zone_use,C context (scraped),False,city plan land-use purpose
+subdistrict,C context (scraped),False,subdistrict (khwaeng)
+district,C context (scraped),False,district (khet)
+pop_density,C context (scraped),False,registered residents per km2 of the subdistrict
+n_images,D quality,False,images in zip
+n_valid,D quality,False,images kept
+broken_pct,D quality,False,broken image share
+stale_pct,D quality,False,stale frame share
+dark_pct,D quality,False,dark image share
+glare_pct,D quality,False,glare image share
+dry_pct,D quality,False,share of valid images in dry hours
+rain_station_dist_m,D quality,False,distance to rain station used
