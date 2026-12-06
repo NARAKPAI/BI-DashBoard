@@ -248,28 +248,12 @@ def build_voronoi_polygons(
 
     return records
 
-
-# --- Sidebar: Data Source ---
-st.sidebar.header("Data Source")
-source_mode = st.sidebar.radio(
-    "Load Data From",
-    options=["Google Drive URL", "Local Folder"],
-    index=0,
-)
-
-if "drive_refresh_token" not in st.session_state:
-    st.session_state["drive_refresh_token"] = 0
-
-if source_mode == "Google Drive URL":
-    source_value = st.sidebar.text_input("Google Drive Folder Link", value=DEFAULT_DRIVE_URL)
-    if st.sidebar.button("Sync Latest Data from Drive"):
-        st.session_state["drive_refresh_token"] += 1
-        st.cache_data.clear()
-else:
-    source_value = st.sidebar.text_input("Local Gold Folder Path", value=str(DEFAULT_LOCAL_DIR))
+# --- Data Source: Local Folder only ---
+source_mode = "Local Folder"
+source_value = str(DEFAULT_LOCAL_DIR)
 
 try:
-    data, df_z, df_hr = load_data(source_mode, source_value, st.session_state["drive_refresh_token"])
+    data, df_z, df_hr = load_data(source_mode, source_value)
 except Exception as e:
     st.error(f"ไม่สามารถโหลดข้อมูลได้: {e}")
     st.info("ตรวจสอบว่าโฟลเดอร์ Google Drive เปิดแชร์แบบ 'Anyone with the link (Viewer)' และติดตั้ง `gdown` แล้ว")
